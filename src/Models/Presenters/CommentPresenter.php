@@ -31,7 +31,7 @@ class CommentPresenter
             $user = User::where('name', $username)->first();
 
             if ($user) {
-                $userRoutePrefix = config('commentify.users_route_prefix', 'users');
+                $userRoutePrefix = config('livewire-comments.users_route_prefix', 'users');
 
                 $replacements['@' . $username] = '<a href="/' . $userRoutePrefix . '/' . $username . '">@' . $username .
                     '</a>';

@@ -66,4 +66,16 @@ class CommentPresenterTest extends TestCase
         $expectedOutput = 'Hello <a href="/users/usama">@usama</a>, this is a test comment mentioning!';
         $this->assertEquals($expectedOutput, $this->commentPresenter->replaceUserMentions($expectedOutput));
     }
+
+    /** @test */
+    public function it_links_mentions_with_the_configured_users_route_prefix(): void
+    {
+        User::factory()->create(['name' => 'usama']);
+        config(['livewire-comments.users_route_prefix' => 'members']);
+
+        $this->assertEquals(
+            'Hello <a href="/members/usama">@usama</a>!',
+            $this->commentPresenter->replaceUserMentions('Hello @usama!'),
+        );
+    }
 }

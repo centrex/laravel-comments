@@ -63,11 +63,11 @@ class LivewireCommentsServiceProvider extends ServiceProvider
         // Automatically apply the package configuration
         $this->mergeConfigFrom(__DIR__ . '/../config/config.php', 'livewire-comments');
 
-        $this->app->bind(CommentPolicy::class, fn ($app): CommentPolicy => new CommentPolicy());
+        $this->app->bind(CommentPolicy::class, fn ($app): CommentPolicy => new CommentPolicy);
 
         Gate::policy(Models\Comment::class, CommentPolicy::class);
 
         // Register the main class to use with the facade
-        $this->app->singleton('livewire-comments', fn (): LivewireComments => new LivewireComments());
+        $this->app->singleton('livewire-comments', fn (): LivewireComments => new LivewireComments);
     }
 }
